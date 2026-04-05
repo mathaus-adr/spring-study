@@ -1,10 +1,11 @@
 spring:
   application:
-    name: demo
+    name: spring-study
   jpa:
     show-sql: true
     hibernate:
       ddl-auto: none
+    open-in-view: false
   sql:
     init:
       platform: postgresql
@@ -14,10 +15,76 @@ spring:
     locations: "classpath:db/migration"
     baseline-on-migrate: true
     baseline-version: 1
-#    driver-class-name: org.postgresql.Driver
+  profiles:
+    active: dev
+
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/mydatabase
+    url: jdbc:postgresql://localhost:5434/mydatabase
     username: myuser
     password: secret
-#    driver-class-name: org.postgresql.Driver
+
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+
+  transaction:
+    rollback-on-commit-failure: true
+
+
+management:
+  otlp:
+    metrics:
+      export:
+        url: http://localhost:4318/v1/metrics
+        enabled: true
+
+
+  opentelemetry:
+    tracing:
+      export:
+        otlp:
+          endpoint: http://localhost:4317
+          connect-timeout: 10s
+          transport: grpc
+    logging:
+      export:
+        otlp:
+          endpoint: http://localhost:4317
+          transport: grpc
+    resource-attributes:
+      service.name: "spring-study"
+      deployment.environment: "local"
+  tracing:
+    sampling:
+      probability: 1.0
+
+logging:
+  pattern:
+    correlation: "[${spring.application.name:},%X{traceId:-},%X{spanId:-}] "
+  include-application-name: false
+  level:
+    org.hibernate: "error"
+
+otel:
+  metrics:
+    exporter: otlp
+
+  exporter:
+    otlp:
+      traces:
+        protocol: grpc
+      metrics:
+        protocol: grpc
+        endpoint: http://localhost:4317
+      logs:
+        protocol: grpc
+
+server:
+  tomcat:
+    mbeanregistry:
+      enabled: true
+
+
+creditcard_core:
+  base_url: "http://localhost:8082"
+  organization_id: "019499b8-b300-7000-8000-000000000001"

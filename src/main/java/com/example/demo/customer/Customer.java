@@ -2,12 +2,18 @@ package com.example.demo.customer;
 
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 @Entity
 @Table(name = "customers")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Customer {
     @Id
-    @GeneratedValue(strategy = GenerationType.TABLE)
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false, comment = "Nome do candango")
@@ -16,31 +22,6 @@ public class Customer {
     @Column(nullable = false, comment = "Email do candango")
     private String email;
 
-    @Column(nullable = true, comment = "Cpf do cliente")
+    @Column(comment = "Cpf do cliente")
     private String documentNumber;
-
-    public Customer(String name, String email, String documentNumber) {
-        this.name = name;
-        this.email = email;
-        this.documentNumber = documentNumber;
-    }
-
-    protected Customer() {
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getDocumentNumber() {
-        return documentNumber;
-    }
-
-    public void setDocumentNumber(String documentNumber) {
-        this.documentNumber = documentNumber;
-    }
 }
