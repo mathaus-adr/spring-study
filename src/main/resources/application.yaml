@@ -87,6 +87,6 @@ server:
       enabled: true
 
 
-creditcard_core:
+microservice_integration:
   base_url: "http://localhost:8082"
   organization_id: "019499b8-b300-7000-8000-000000000001"

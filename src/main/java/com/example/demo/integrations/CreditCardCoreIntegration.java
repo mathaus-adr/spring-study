@@ -18,9 +18,9 @@ import org.springframework.web.client.RestClient;
 @RequiredArgsConstructor
 @Service
 public class CreditCardCoreIntegration {
-    @Value("${creditcard_core.base_url}")
+    @Value("${microservice_integration.base_url}")
     private String baseUrl;
-    @Value("${creditcard_core.organization_id}")
+    @Value("${microservice_integration.organization_id}")
     private String organizationId;
 
     @WithSpan
