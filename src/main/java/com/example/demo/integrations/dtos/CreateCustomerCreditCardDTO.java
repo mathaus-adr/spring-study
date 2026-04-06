@@ -1,7 +1,6 @@
-package com.example.demo.services.dtos;
+package com.example.demo.integrations.dtos;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import org.springframework.boot.jackson.JacksonComponent;
 
 //@JacksonComponent
 public record CreateCustomerCreditCardDTO(
@@ -18,3 +17,5 @@ public record CreateCustomerCreditCardDTO(
         @JsonProperty("address") Address address
 ) {
 }
+
+

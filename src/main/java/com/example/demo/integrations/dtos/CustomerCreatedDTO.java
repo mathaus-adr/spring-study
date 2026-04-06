@@ -1,4 +1,4 @@
-package com.example.demo.services.dtos;
+package com.example.demo.integrations.dtos;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 

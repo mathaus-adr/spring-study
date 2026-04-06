@@ -1,7 +1,7 @@
 package com.example.demo.services;
 
 import com.example.demo.customer.Customer;
-import com.example.demo.customer.CustomerRepository;
+import com.example.demo.repositories.CustomerRepository;
 import com.example.demo.dtos.CustomerDTO;
 import com.example.demo.integrations.CreditCardCoreIntegration;
 import io.opentelemetry.instrumentation.annotations.WithSpan;

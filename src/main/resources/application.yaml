@@ -73,11 +73,13 @@ otel:
     otlp:
       traces:
         protocol: grpc
+        endpoint: http://localhost:4317
       metrics:
         protocol: grpc
         endpoint: http://localhost:4317
       logs:
         protocol: grpc
+        endpoint: http://localhost:4317
 
 server:
   tomcat:
